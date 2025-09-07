@@ -122,6 +122,10 @@ docker-compose logs
 4. **Update regularly**: Keep your Docker images and server software updated
 5. **Limit access**: Use whitelisting for private servers
 
+## 📜 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
 ## 📚 Additional Resources
 
 - [Cloudflare Tunnel Documentation](https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/)

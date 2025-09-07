@@ -1,176 +1,263 @@
-# 🎮 Paper Minecraft Server 1.21.8 with Docker
+<!-- markdownlint-disable MD033 MD041 -->
+<div align="center">
 
-[![PaperMC](https://img.shields.io/badge/PaperMC-1.21.8-blue)](https://papermc.io)
-[![Docker](https://img.shields.io/badge/Docker-Compose-green)](https://docs.docker.com/compose/)
-[![Cloudflare](https://img.shields.io/badge/Cloudflare-Tunnel-orange)](https://www.cloudflare.com/products/tunnel/)
+# 🎮 Paper Minecraft Server 1.21.8
 
-A complete Docker Compose setup for running a Paper Minecraft server version 1.21.8 with optional Cloudflare Tunnel integration for secure remote access.
+[![PaperMC](https://img.shields.io/badge/PaperMC-1.21.8-blue?style=for-the-badge)](https://papermc.io)
+[![Docker](https://img.shields.io/badge/Docker-Compose-green?style=for-the-badge)](https://docs.docker.com/compose/)
+[![Cloudflare](https://img.shields.io/badge/Cloudflare-Tunnel-orange?style=for-the-badge)](https://www.cloudflare.com/products/tunnel/)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+
+### A Complete Docker Compose Setup for Paper Minecraft Server with Cloudflare Tunnel Integration
 
 **Powered by [denisetiya](https://github.com/denisetiya)**
 
+</div>
+
+---
+
+## 📋 Table of Contents
+
+- [📋 Table of Contents](#-table-of-contents)
+- [✨ Features](#-features)
+- [📋 Prerequisites](#-prerequisites)
+- [🚀 Quick Start](#-quick-start)
+- [🔄 Alternate Setup Options](#-alternate-setup-options)
+- [🛠 Configuration](#-configuration)
+- [🌍 Dimension Support](#-dimension-support)
+- [☁️ Cloudflare Tunnel](#️-cloudflare-tunnel)
+- [📂 Project Structure](#-project-structure)
+- [🐳 Docker Services](#-docker-services)
+- [🔧 Useful Commands](#-useful-commands)
+- [🛡 Security Recommendations](#-security-recommendations)
+- [📜 License](#-license)
+- [📚 Additional Resources](#-additional-resources)
+
+---
+
+## ✨ Features
+
+- 🎮 **PaperMC 1.21.8** - High-performance Minecraft server with plugin support
+- 🐳 **Docker Compose** - Easy deployment and management
+- ☁️ **Cloudflare Tunnel** - Secure remote access without port forwarding
+- 🌍 **Full Dimension Support** - Overworld, Nether, and The End enabled by default
+- ⚙️ **Pre-configured Settings** - Optimized default configuration
+- 🔐 **Security Focused** - Best practices for server security
+- 📄 **Comprehensive Documentation** - Detailed setup and usage guides
+
 ## 📋 Prerequisites
 
-- Docker installed on your system
-- Docker Compose installed on your system
+- [Docker](https://docs.docker.com/get-docker/) installed on your system
+- [Docker Compose](https://docs.docker.com/compose/install/) installed on your system
 - Basic understanding of command line operations
+- (Optional) Cloudflare account for tunnel setup
 
 ## 🚀 Quick Start
 
-1. Create the necessary directories:
+1. **Clone or download this repository**
    ```bash
-   mkdir data plugins cloudflared
+   git clone <repository-url>
+   cd minecraft-server
    ```
 
-2. Start the server:
+2. **Create required directories**
+   ```bash
+   mkdir -p data plugins cloudflared
+   ```
+
+3. **Start the server**
    ```bash
    docker-compose up -d
    ```
 
-3. View server logs:
+4. **View server logs**
    ```bash
    docker-compose logs -f
    ```
 
-4. Stop the server:
+5. **Stop the server**
    ```bash
    docker-compose down
    ```
 
+## 🔄 Alternate Setup Options
+
+### GitHub Codespaces Setup
+Run your Minecraft server in the cloud using GitHub Codespaces:
+
+1. **Fork this repository** to your GitHub account
+2. **Create a new codespace** from your forked repository
+3. **Forward port 25565** to public access in the codespace
+4. **Connect to your server** using the codespace URL and port
+
+### Comprehensive Alternate Setups
+For detailed instructions on various alternate setup methods including:
+- Docker run command setup
+- Local development setup
+- Cloud hosting options
+- Advanced configuration
+
+See [ALTERNATE_SETUPS.md](ALTERNATE_SETUPS.md) for complete documentation.
+
 ## 🛠 Configuration
 
-- **Port**: The server runs on port `25565` by default
-- **Data Storage**: All server data is stored in the `data` directory
-- **Plugins**: Place plugins in the `plugins` directory
-- **EULA**: The server automatically accepts the Minecraft EULA
+| Component | Description | Default |
+|----------|-------------|---------|
+| **Port** | Minecraft server port | `25565` |
+| **Data Storage** | Server data directory | `./data` |
+| **Plugins** | Server plugins directory | `./plugins` |
+| **Timezone** | Server timezone | `Asia/Jakarta` |
+| **EULA** | Minecraft EULA acceptance | `true` (auto-accepted) |
 
-## ⚙️ Environment Variables
+### Environment Variables
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `TZ` | Timezone for the server | Asia/Jakarta |
-| `UID` | User ID for file permissions | 1000 |
-| `GID` | Group ID for file permissions | 1000 |
-| `EULA` | Automatically accepts the Minecraft EULA | true |
-| `VERSION` | Minecraft version | 1.21.8 |
+| `TZ` | Timezone for the server | `Asia/Jakarta` |
+| `UID` | User ID for file permissions | `1000` |
+| `GID` | Group ID for file permissions | `1000` |
+| `EULA` | Auto-accept Minecraft EULA | `true` |
+| `VERSION` | Minecraft version | `1.21.8` |
 
-## 🌐 First-Time Setup
+## 🌍 Dimension Support
 
-When starting the server for the first time, it will automatically download the PaperMC 1.21.8 server files and generate the necessary configuration files in the `data` directory.
+Your server comes with full support for all Minecraft dimensions enabled by default:
 
-### Configuration Files
-
-After the first run, you can modify these files in the `data` directory:
-- `server.properties` - Main server configuration
-- `eula.txt` - EULA agreement (already accepted)
-- `bukkit.yml` - Bukkit-specific configuration (generated after first start)
-- `spigot.yml` - Spigot-specific configuration (generated after first start)
-- `paper.yml` - Paper-specific configuration (generated after first start)
-
-## 🎮 Connecting to the Server
-
-After the server has started successfully, players can connect using:
-- **Local**: `localhost:25565`
-- **Network**: Your server's IP address with port 25565
-- **Cloudflare Tunnel**: Your custom domain (if configured)
-
-## 🌍 Dimension Configuration (Nether & The End)
-
-By default, the server is configured to allow access to all dimensions:
+### Overworld
+- Primary world with all biomes and structures
+- Spawn point for new players
 
 ### Nether
-- Enabled by default in `server.properties` with `allow-nether=true`
-- Players can build nether portals to access the Nether
+- Enabled via `allow-nether=true` in server.properties
+- Accessible through Nether portals
+- Contains unique blocks and structures
 
 ### The End
-- Accessible by finding or creating an End Portal
-- Structure generation is enabled by default
+- Accessible through End Portals in Strongholds
+- Home to the Ender Dragon and End Cities
 
-### Customizing Dimensions
-After the first server start, you can fine-tune dimension settings in Paper-specific configuration files:
-1. `paper.yml` - Contains performance settings for dimensions
-2. `bukkit.yml` - Contains world generation settings
-3. `spigot.yml` - Contains additional world settings
+For detailed dimension configuration, see [DIMENSIONS.md](DIMENSIONS.md)
 
-For detailed information about dimensions, see [DIMENSIONS.md](DIMENSIONS.md)
+## ☁️ Cloudflare Tunnel
 
-## ☁️ Cloudflare Tunnel Setup (Optional)
+Secure remote access without port forwarding using Cloudflare Tunnel:
 
-To use Cloudflare Tunnel for secure remote access without port forwarding:
+### Benefits
+- 🔒 **Security** - Server IP never exposed
+- 🌐 **No Port Forwarding** - Works behind NAT/firewalls
+- 🛡 **DDoS Protection** - Cloudflare's network protection
+- 🏷 **Custom Domain** - Professional domain access
 
-### 1. Prerequisites
-- Cloudflare account with a domain
-- Cloudflare Zero Trust subscription
+### Setup
+Follow the detailed instructions in [CLOUDFLARE_TUNNEL_SETUP.md](CLOUDFLARE_TUNNEL_SETUP.md)
 
-### 2. Setup Process
-1. Follow the detailed instructions in [CLOUDFLARE_TUNNEL_SETUP.md](CLOUDFLARE_TUNNEL_SETUP.md)
-2. Configure the tunnel in the Cloudflare dashboard
-3. Update the [cloudflared/config.yml](cloudflared/config.yml) file with your tunnel information
-4. Place your credentials JSON file in the [cloudflared/](cloudflared/) directory
-
-### 3. Benefits
-- **No Port Forwarding**: Works behind NAT and firewalls
-- **Security**: Server IP is hidden from players
-- **DDoS Protection**: Protected by Cloudflare's network
-- **Custom Domain**: Professional appearance with your own domain
-
-## 📁 Directory Structure
+## 📂 Project Structure
 
 ```
 minecraft-server/
-├── docker-compose.yml     # Docker Compose configuration
-├── README.md              # This file
-├── DIMENSIONS.md          # Information about Minecraft dimensions
-├── CLOUDFLARE_TUNNEL_SETUP.md  # Cloudflare Tunnel instructions
-├── data/                  # Server data and configuration files
-│   ├── server.properties  # Server configuration
+├── docker-compose.yml      # Docker Compose configuration
+├── .gitignore             # Git ignore rules
+├── .github/               # GitHub configurations (if any)
+├── README.md              # This documentation
+├── LICENSE                # MIT License
+├── DIMENSIONS.md          # Dimension configuration guide
+├── ALTERNATE_SETUPS.md    # Alternate setup methods
+├── CLOUDFLARE_TUNNEL_SETUP.md  # Cloudflare Tunnel setup guide
+├── data/                  # Server data (git-ignored except configs)
+│   ├── server.properties  # Main server configuration
 │   ├── eula.txt           # EULA agreement
 │   └── paper.example.yml  # Example Paper configuration
-├── plugins/               # Server plugins directory
+├── plugins/               # Server plugins (git-ignored)
 └── cloudflared/           # Cloudflare Tunnel configuration
     ├── config.yml         # Tunnel configuration
-    └── *.json             # Credentials file
+    └── *.json             # Credentials file (git-ignored)
 ```
 
 ## 🐳 Docker Services
 
-| Service | Description | Port |
-|---------|-------------|------|
-| `minecraft` | PaperMC Minecraft Server 1.21.8 | 25565 |
-| `cloudflared` | Cloudflare Tunnel (optional) | N/A |
+| Service | Image | Description | Port |
+|---------|-------|-------------|------|
+| `minecraft` | `marctv/minecraft-papermc-server:1.21.8` | PaperMC Minecraft Server | `25565` |
+| `cloudflared` | `cloudflare/cloudflared:latest` | Cloudflare Tunnel (optional) | N/A |
 
 ## 🔧 Useful Commands
 
 ```bash
-# Start services
+# Start services in background
 docker-compose up -d
 
-# View logs
+# View live logs
 docker-compose logs -f
+
+# View specific service logs
+docker-compose logs minecraft
 
 # Stop services
 docker-compose down
 
-# Restart Minecraft service only
+# Restart specific service
 docker-compose restart minecraft
 
 # View running containers
 docker-compose ps
+
+# Execute commands in running container
+docker-compose exec minecraft <command>
+
+# Update container images
+docker-compose pull
 ```
 
 ## 🛡 Security Recommendations
 
-1. Always keep `online-mode=true` in server.properties
-2. Use a whitelist for private servers
-3. Regularly update the PaperMC server
-4. Backup your world data regularly
-5. Use strong passwords for operator accounts
+1. **Always keep `online-mode=true`** in server.properties
+2. **Use a whitelist** for private servers (`white-list=true`)
+3. **Regularly update** the PaperMC server
+4. **Backup your world data** regularly
+5. **Use strong passwords** for operator accounts
+6. **Configure firewall rules** to restrict access
+7. **Monitor server logs** for suspicious activity
+8. **Limit operator permissions** to trusted players only
+
+## 📜 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+```
+MIT License
+
+Copyright (c) 2025 Deni Setiya
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## 📚 Additional Resources
 
 - [PaperMC Documentation](https://docs.papermc.io)
 - [Docker Documentation](https://docs.docker.com)
 - [Cloudflare Tunnel Documentation](https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/)
+- [Minecraft Wiki](https://minecraft.wiki/)
 
 ---
 
+<div align="center">
+
 **Powered by [denisetiya](https://github.com/denisetiya)** | 🎮 Happy Gaming!
+
+</div>

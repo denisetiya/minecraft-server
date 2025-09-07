@@ -1,0 +1,50 @@
+# Minecraft server files that should not be committed
+data/
+!data/server.properties
+!data/eula.txt
+!data/paper.example.yml
+logs/
+cloudflared/*.json
+*.log
+*.tmp
+*.bak
+cache/
+.tmp/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Backup files
+*.backup
+*.old
+
+# Development files
+*.class
+*.jar
+/bin/
+/target/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# GitHub Codespaces
+.devcontainer/
+.codespaces/

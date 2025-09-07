@@ -2,7 +2,7 @@
 
 This document explains how dimensions work in Minecraft and how they are configured in your Paper server setup.
 
-**Powered by [denisetiya](https://github.com/denisetiya/minecraft-server)**
+**Powered by [denisetiya](https://github.com/denisetiya)**
 
 ## 📋 Overview of Minecraft Dimensions
 
@@ -78,6 +78,10 @@ After the server starts for the first time, additional configuration options bec
 - Each dimension loads chunks independently
 - Consider adjusting view distance for each dimension based on your server's hardware
 - Monitor entity counts in each dimension to prevent lag
+
+## 📜 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 📚 Additional Resources
 
