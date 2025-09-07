@@ -1,0 +1,5 @@
+# By changing the setting below to TRUE you are indicating your agreement to our EULA (https://aka.ms/MinecraftEULA).
+# Generated for Paper 1.21.8
+# Automatically accepted by denisetiya's Minecraft Server Setup
+
+eula=true

@@ -1,0 +1,21 @@
+# ==============================================================================
+# Cloudflare Tunnel Configuration for Minecraft Server
+# Powered by denisetiya
+# ==============================================================================
+
+# IMPORTANT: Replace these placeholders with your actual values from Cloudflare
+
+# Unique identifier for your tunnel
+tunnel: YOUR_TUNNEL_ID_HERE
+
+# Path to the credentials file (automatically mounted in Docker)
+credentials-file: /etc/cloudflared/YOUR_TUNNEL_ID_HERE.json
+
+# Ingress rules define how traffic is routed through the tunnel
+ingress:
+  # Minecraft server access via TCP
+  - hostname: mc.yourdomain.com
+    service: tcp://minecraft:25565
+  
+  # Fallback rule - all other traffic returns 404
+  - service: http_status:404

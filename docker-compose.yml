@@ -1,0 +1,54 @@
+# ==============================================================================
+# Paper Minecraft Server 1.21.8 with Cloudflare Tunnel
+# Docker Compose Configuration
+# Powered by denisetiya
+# ==============================================================================
+
+version: '3.8'
+
+services:
+  # --------------------------------------------------------------------------
+  # Minecraft Server Service
+  # --------------------------------------------------------------------------
+  minecraft:
+    image: marctv/minecraft-papermc-server:1.21.8
+    container_name: paper-server
+    ports:
+      # Minecraft default port
+      - "25565:25565"
+    environment:
+      # Timezone configuration
+      - TZ=Asia/Jakarta
+      # User and group IDs for file permissions
+      - UID=1000
+      - GID=1000
+      # Automatically accept Minecraft EULA
+      - EULA=true
+      # Specify Minecraft version
+      - VERSION=1.21.8
+    volumes:
+      # Server data directory
+      - ./data:/data
+      # Plugins directory
+      - ./plugins:/plugins
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+  # --------------------------------------------------------------------------
+  # Cloudflare Tunnel Service (Optional)
+  # Uncomment and configure for remote access without port forwarding
+  # --------------------------------------------------------------------------
+  # cloudflared:
+  #   image: cloudflare/cloudflared:latest
+  #   container_name: cloudflared-tunnel
+  #   restart: unless-stopped
+  #   command: tunnel --no-autoupdate run
+  #   volumes:
+  #     # Cloudflare Tunnel configuration directory
+  #     - ./cloudflared:/etc/cloudflared
+  #   environment:
+  #     # Tunnel token (set via environment variable for security)
+  #     - TUNNEL_TOKEN
+  #   depends_on:
+  #     - minecraft

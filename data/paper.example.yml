@@ -1,0 +1,39 @@
+# This is an example PaperMC configuration file
+# After the server starts, a real paper.yml will be generated
+# This shows key settings related to dimensions and performance
+
+verbose: false
+config-version: 20
+
+settings:
+  # Allow nether portals to function
+  allow-nether-in-overworld: true
+  allow-end-in-the-end: true
+  
+  # Chunk loading and generation settings
+  chunk-loading:
+    # Global chunk load rate limit
+    global-max-chunk-load-rate: -1
+    # Player-based chunk load rate limit
+    player-max-chunk-load-rate: 100
+    
+  # World settings
+  world-settings:
+    default:
+      # Enable or disable specific world features
+      allow-non-player-entities-on-scoreboards: false
+      # Entity activation settings for performance
+      entity-per-chunk-save-limit:
+        experience_orb: 16
+        snowball: 16
+        ender_pearl: 16
+        arrow: 16
+      
+      # Chunk loading settings
+      max-auto-save-chunks-per-tick: 24
+      # Anti-xray settings
+      anti-xray:
+        enabled: false
+
+# These settings will be properly generated when the server first starts
+# This is just for reference on what to look for in the real paper.yml
